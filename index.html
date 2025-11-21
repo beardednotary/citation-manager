@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Citation Manager – NAP Consistency & AI Descriptions</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description"
+        content="Citation Manager is a Chrome extension that auto-fills NAP and generates unique AI-powered business descriptions for local citations." />
+  <style>
+    :root {
+      --yellow: #facc15;
+      --yellow-dark: #eab308;
+      --black: #111827;
+      --gray: #4b5563;
+      --bg: #f9fafb;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--black);
+    }
+    header {
+      background: var(--yellow);
+      padding: 14px 20px;
+      border-bottom: 1px solid #e5e7eb;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+    }
+    .logo-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: #111;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--yellow);
+      font-size: 14px;
+    }
+    .nav a {
+      margin-left: 16px;
+      font-size: 14px;
+      color: var(--black);
+      text-decoration: none;
+    }
+    .nav a:hover { text-decoration: underline; }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 28px 16px 64px;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      gap: 28px;
+      align-items: center;
+    }
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; }
+    }
+    .hero h1 {
+      font-size: 32px;
+      margin: 0 0 12px;
+    }
+    .hero p {
+      margin: 0 0 16px;
+      color: var(--gray);
+      line-height: 1.5;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .btn-primary {
+      background: var(--black);
+      color: #fff;
+      border-radius: 999px;
+      padding: 10px 20px;
+      border: none;
+      font-size: 14px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary:hover { background: #020617; }
+    .btn-ghost {
+      background: transparent;
+      border-radius: 999px;
+      padding: 10px 18px;
+      border: 1px solid #d4d4d8;
+      font-size: 14px;
+      cursor: pointer;
+      text-decoration: none;
+      color: var(--gray);
+    }
+    .card {
+      background: #fff;
+      border-radius: var(--radius);
+      border: 1px solid #e5e7eb;
+      padding: 18px;
+      box-shadow: 0 8px 18px rgba(15,23,42,0.05);
+    }
+    .card h2 {
+      margin-top: 0;
+      font-size: 20px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 32px;
+    }
+    @media (max-width: 900px) {
+      .grid-3 { grid-template-columns: 1fr; }
+    }
+    .feature-title {
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .feature-text {
+      font-size: 14px;
+      color: var(--gray);
+      line-height: 1.5;
+    }
+    .section-title {
+      margin-top: 40px;
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+    ul.checklist {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-size: 14px;
+      color: var(--gray);
+    }
+    ul.checklist li::before {
+      content: "✓";
+      color: var(--yellow-dark);
+      margin-right: 6px;
+    }
+    footer {
+      border-top: 1px solid #e5e7eb;
+      padding: 18px 16px;
+      font-size: 12px;
+      color: var(--gray);
+      text-align: center;
+      background: #f3f4f6;
+    }
+    footer a {
+      color: var(--gray);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <div class="logo-mark">≡</div>
+      <span>Citation Manager</span>
+    </div>
+    <nav class="nav">
+      <a href="#features">Features</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="/privacy.html">Privacy</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <div class="badge">Early Access · All features unlocked</div>
+        <h1>Instant NAP consistency and AI descriptions for local citations.</h1>
+        <p>
+          Citation Manager is a Chrome extension that auto-fills your business NAP
+          (Name, Address, Phone, Website) and generates unique, platform-specific
+          descriptions for Yelp, YellowPages, BBB, Bing Places, Apple Maps Connect, and more.
+        </p>
+        <div class="cta-row">
+          <a class="btn-primary" href="#" target="_blank" rel="noopener noreferrer">
+            Install on Chrome
+          </a>
+          <a class="btn-ghost" href="#how-it-works">Watch workflow</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <h2>Built for local SEO pros</h2>
+          <ul class="checklist">
+            <li>Save multiple client profiles with full NAP</li>
+            <li>One-click auto-fill on supported citation sites</li>
+            <li>AI descriptions powered by your OpenAI API key</li>
+            <li>Track which sites already have citations</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <h2 class="section-title">Why SEOs use Citation Manager</h2>
+      <div class="grid-3">
+        <div class="card">
+          <div class="feature-title">Guaranteed NAP consistency</div>
+          <div class="feature-text">
+            Save each client’s NAP once, then reuse it everywhere. Citation Manager
+            detects common form fields and fills them for you.
+          </div>
+        </div>
+        <div class="card">
+          <div class="feature-title">AI-powered descriptions</div>
+          <div class="feature-text">
+            Generate unique, non-generic descriptions from a master profile. Choose tone
+            and length, add target keywords, and paste into the form in one click.
+          </div>
+        </div>
+        <div class="card">
+          <div class="feature-title">Agency-friendly workflow</div>
+          <div class="feature-text">
+            Switch between client profiles, log which sites have citations created,
+            and keep everything inside the browser you’re already using.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-it-works">
+      <h2 class="section-title">How it works</h2>
+      <div class="card">
+        <ol style="margin:0; padding-left:18px; font-size:14px; color:var(--gray); line-height:1.6;">
+          <li>Install the Chrome extension and create a business profile with NAP, industry, USP, and master description.</li>
+          <li>Open a supported directory (e.g., Yelp business signup) and the Citation Manager sidebar will appear.</li>
+          <li>Click <strong>Auto-Fill NAP</strong> to populate name, address, phone, and website fields.</li>
+          <li>Choose tone and length, add optional keywords, then click <strong>Generate Description</strong> and paste it into the listing form.</li>
+          <li>Mark the citation as created to keep your profile history up to date.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> Citation Manager. All rights reserved.
+    · <a href="/privacy.html">Privacy Policy</a>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

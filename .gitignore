@@ -1,0 +1,17 @@
+# Chrome Web Store listing assets and internal docs — not website content,
+# and not referenced by any page here.
+CitationManagerIcon.png
+CitationManagerLogo.png
+CitationManager_Marquee_Image.png
+CitationManager_Screenshot1.png
+CitationManager_Screenshot2.png
+CitationManager_Screenshot3.png
+CitationManager_Screenshot4.png
+CitationManager_Screenshot5.png
+CitationManager_small_promo_tile.png
+citation_manager_icon_256.png
+STORE_LISTING.md
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
